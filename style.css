@@ -52,6 +52,7 @@ body {
 }
 
 body {
+  margin: 0;
   min-height: 100vh;
   display: grid;
   place-items: center;
@@ -60,8 +61,8 @@ body {
 
 /* The library card, at its size: the stage of the card on library.html. */
 :where(.card), :where(.card) *, :where(.card) *::before, :where(.card) *::after { box-sizing: border-box; margin: 0; padding: 0; }
-.card { position: relative; width: 296px; height: 260px; color: var(--text); font-family: var(--font-sans); }
-.card > .card-stage { inset: 0; width: auto; height: auto; max-width: none; border-radius: 0; }
+.card { position: relative; width: min(296px, calc(100vw - 32px)); height: 260px; color: var(--text); font-family: var(--font-sans); }
+.card > .card-stage { inset: 0; width: auto; height: auto; max-width: none; border-radius: 16px; overflow: visible; background: #141414; }
 .card > .card-stage::after { content: none; }
 
 .card-stage {
